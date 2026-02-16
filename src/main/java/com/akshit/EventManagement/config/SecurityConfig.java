@@ -24,8 +24,8 @@ public class SecurityConfig {
                         authorize
                                 .requestMatchers(HttpMethod.GET, "api/v1/published-event/**").permitAll()
                                 .requestMatchers("api/v1/events").hasRole("ORGANIZER")
-
-                                //catch all rule
+                                .requestMatchers("/api/v1/ticket-validations").hasRole("STAFF")
+                                //catch all rules
                                 .anyRequest().authenticated())
                 .csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(session ->
